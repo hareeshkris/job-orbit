@@ -7,6 +7,7 @@ export interface Job {
   job_type: string;
   url: string;
   publication_date: string;
+  category:string
 }
 
 export interface JobApiResponse {

@@ -10,10 +10,12 @@ const Jobs = () => {
   const [search, setSearch] = useState<string>("");
   const [location, setLocation] = useState<string>("");
   const [selectedJobType, setSelectedJobType] = useState<string[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [sortOrder, setSortOrder] = useState<"latest" | "oldest">("latest");
   const searchValue = search.toLowerCase().trim();
   const locationValue = location.toLowerCase().trim();
   const { data, isLoading, isError, refetch } = useJobs();
+  const categories = [...new Set(data?.map((job) => job.category) ?? [])];
 
   const filteredJobs = data?.filter((job) => {
     const matchSearch =
@@ -25,19 +27,31 @@ const Jobs = () => {
       .includes(locationValue);
     const matchJobTypes =
       selectedJobType.length === 0 || selectedJobType.includes(job.job_type);
-    return matchSearch && matchLocation && matchJobTypes;
+
+    const matchCategory =
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(job.category);
+
+    return matchSearch && matchLocation && matchJobTypes && matchCategory;
   });
 
   const sortedJobs = [...(filteredJobs ?? [])].sort((a, b) => {
     const dateA = new Date(a.publication_date).getTime();
     const dateB = new Date(b.publication_date).getTime();
 
-    if(sortOrder === 'latest'){
-      return dateB - dateA
+    if (sortOrder === "latest") {
+      return dateB - dateA;
     }
 
     return dateA - dateB;
   });
+
+  const handleClearFilters = ()=>{
+    setSelectedJobType([])
+    setSelectedCategories([])
+    setLocation('')
+    setSearch('')
+  }
 
   return (
     <div className="jobs-page">
@@ -52,6 +66,10 @@ const Jobs = () => {
         <JobsFilters
           selectedJobType={selectedJobType}
           setSelectedJobType={setSelectedJobType}
+          categories={categories}
+          setSelectedCategories={setSelectedCategories}
+          selectedCategories={selectedCategories}
+          handleClearFilters={handleClearFilters}
         />
         <JobsList
           jobs={sortedJobs}

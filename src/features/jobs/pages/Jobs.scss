@@ -90,9 +90,29 @@
     border-radius: 12px;
     padding: 22px;
 
-    h3 {
-      margin: 0 0 24px;
-      font-size: 18px;
+    .filters-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+
+      h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+    }
+
+    .clear-filters-btn {
+      padding: 6px 10px;
+      background: #f1f2ff;
+      color: #5148c8;
+      font-size: 12px;
+      border-radius: 6px;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #e4e5ff;
+      }
     }
 
     .filter-group {
