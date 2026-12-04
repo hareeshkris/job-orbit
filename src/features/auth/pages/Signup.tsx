@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import SignupForm from "../components/SignupForm";
 import "./Signup.scss";
 
@@ -43,7 +44,10 @@ const Signup = () => {
         <section className="signup-panel">
           <h2>Create your account</h2>
           <p className="signup-subtitle">
-            Already have an account? <a href="#" className="signup-login-link">Log in</a>
+            Already have an account?{" "}
+            <Link to="/login" className="signup-login-link">
+              Log in
+            </Link>
           </p>
 
           <SignupForm />

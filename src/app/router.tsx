@@ -1,8 +1,11 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../components/layout/MainLayout";
 import Signup from "../features/auth/pages/Signup";
+import Login from "../features/auth/pages/Login";
 import Home from "../features/home/pages/Home";
 import Jobs from "../features/jobs/pages/Jobs";
+import ProtectedRoute from "../features/auth/components/ProtectedRoute";
+import PublicRoute from "../features/auth/components/PublicRoute";
 
 export const router = createBrowserRouter(
   [
@@ -18,9 +21,28 @@ export const router = createBrowserRouter(
           path: "jobs",
           element: <Jobs />,
         },
+
         {
-          path: "signup",
-          element: <Signup />,
+          element: <PublicRoute />,
+          children: [
+            {
+              path: "signup",
+              element: <Signup />,
+            },
+            {
+              path: "login",
+              element: <Login />,
+            },
+          ],
+        },
+        {
+          element: <ProtectedRoute />,
+          children: [
+            {
+              path: "profile",
+              element: <>profile page</>,
+            },
+          ],
         },
       ],
     },

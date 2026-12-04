@@ -1,29 +1,17 @@
-import { Outlet, NavLink } from "react-router";
-    import './MainLayout.css'
+import { Outlet } from "react-router-dom";
+import Header from "./Header";
+import Footer from "./Footer";
+import "./MainLayout.css";
+
 const MainLayout = () => {
   return (
-    <>
-      <header>
-        <NavLink
-          className={({ isActive }) => (isActive ? "active" : "")}
-          to={"/"}
-        >
-          Home
-        </NavLink>
-        <NavLink
-          to={"/jobs"}
-          className={({ isActive }) => (isActive ? "active" : "")}
-        >
-          Jobs
-        </NavLink>
-      </header>
-
-      <main>
+    <div className="layout-shell">
+      <Header />
+      <main className="layout-main">
         <Outlet />
       </main>
-
-      <footer>Footer</footer>
-    </>
+      <Footer />
+    </div>
   );
 };
 

@@ -10,3 +10,11 @@ export const signupSchema = z.object({
 });
 
 export type SignupFormTypes = z.infer<typeof signupSchema>;
+
+
+export const loginSchema = z.object({
+  email: z.email("Please enter a valid email"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export type LoginFormTypes = z.infer<typeof loginSchema>;
