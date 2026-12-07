@@ -6,6 +6,7 @@ import Home from "../features/home/pages/Home";
 import Jobs from "../features/jobs/pages/Jobs";
 import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 import PublicRoute from "../features/auth/components/PublicRoute";
+import JobDetailsPage from "../features/jobs/pages/JobDetailsPage";
 
 export const router = createBrowserRouter(
   [
@@ -21,7 +22,10 @@ export const router = createBrowserRouter(
           path: "jobs",
           element: <Jobs />,
         },
-
+        {
+          path: "jobs/:jobId",
+          element: <JobDetailsPage />,
+        },
         {
           element: <PublicRoute />,
           children: [

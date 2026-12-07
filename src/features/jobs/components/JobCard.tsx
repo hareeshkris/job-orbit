@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import type { Job } from "../../../types/job.types";
 
 type JobCardProps = {
@@ -5,6 +6,7 @@ type JobCardProps = {
 };
 
 const JobCard = ({ job }: JobCardProps) => {
+  const navigate = useNavigate();
   const companyLogo = (company: string) => {
     return company.charAt(0).toUpperCase();
   };
@@ -34,7 +36,7 @@ const JobCard = ({ job }: JobCardProps) => {
   };
 
   return (
-    <div className="job-card">
+    <div onClick={() => navigate(`/jobs/${job.id}`)} className="job-card">
       <div className="company-logo">{companyLogo(job.company_name)}</div>
 
       <div className="job-details">
@@ -50,14 +52,7 @@ const JobCard = ({ job }: JobCardProps) => {
 
       <div className="job-action">
         <button className="save-btn">♡</button>
-        <a
-          href={job.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="apply-btn"
-        >
-          Apply Now
-        </a>
+        <span className="apply-btn">Apply Now</span>
         <span>{publicationDate(job.publication_date)} days ago</span>
       </div>
     </div>

@@ -7,7 +7,11 @@ export interface Job {
   job_type: string;
   url: string;
   publication_date: string;
-  category:string
+  category: string;
+  description: string;
+  tags: string[];
+  company_logo: string;
+  experience?: string;
 }
 
 export interface JobApiResponse {

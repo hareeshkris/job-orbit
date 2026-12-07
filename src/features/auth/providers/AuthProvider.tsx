@@ -12,30 +12,49 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const clearAuth = useAuthStore((state) => state.clearAuth);
 
   useEffect(() => {
-        const {
-          data: { subscription },
-        } = supabase.auth.onAuthStateChange((_event, session) => {
-          setAuth(session);
-          console.log("Auth Event:", _event);
-          setLoading(false);
-        });
+    let isActive = true;
+    let authEventVersion = 0;
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!isActive) return;
+      authEventVersion++;
+
+      setAuth(session);
+      setLoading(false);
+    });
     const initializeAuth = async () => {
+      const requestVersion = authEventVersion;
+
       try {
         setLoading(true);
+
         const { data, error } = await supabase.auth.getSession();
+
         if (error) throw error;
-        setAuth(data.session);
+
+        if (isActive && requestVersion === authEventVersion) {
+          setAuth(data.session);
+        }
       } catch (error) {
         console.error("Auth initialization failed:", error);
-        clearAuth();
+        if (isActive && requestVersion === authEventVersion) {
+          clearAuth();
+        }
       } finally {
-        setLoading(false);
+        if (isActive && requestVersion === authEventVersion) {
+          setLoading(false);
+        }
       }
     };
     initializeAuth();
 
-    return () => subscription.unsubscribe();
-  }, [setAuth,setLoading,clearAuth]);
+    return () => {
+      isActive = false;
+      subscription.unsubscribe();
+    };
+  }, [setAuth, setLoading, clearAuth]);
 
   return <div>{children}</div>;
 };
