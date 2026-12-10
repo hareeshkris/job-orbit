@@ -79,6 +79,7 @@ const Header = () => {
             >
               Jobs
             </NavLink>
+            {user &&
             <NavLink
               to="/profile"
               onClick={closeMenu}
@@ -86,6 +87,8 @@ const Header = () => {
             >
               Profile
             </NavLink>
+            
+            }
           </nav>
 
           <div className="auth-actions">

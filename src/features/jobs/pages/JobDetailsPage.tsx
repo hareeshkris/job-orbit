@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import "./JobDetailsPage.scss";
 import { useJobDetails } from "../../../hooks/useJobDetails";
 import FullPageLoader from "../../../components/common/FullPageLoader";
@@ -28,15 +28,24 @@ const JobDetailsPage = () => {
 
      return days;
   }
+  const getJobType = (jobType: string) => {
+    switch (jobType) {
+      case "full_time":
+        return "Full Time";
+      case "part_time":
+        return "Part Time";
+      case "contract":
+        return "Contract";
+      case "freelance":
+        return "Freelance";
+      default:
+        return "--";
+    }
+  };
 
   return (
     <div className="job-details-page">
       <div className="job-details-container">
-        {/* Back link */}
-        <Link to="/jobs" className="back-link">
-          ← Back to jobs
-        </Link>
-
         {/* Header card */}
         <div className="job-header-card">
           <div className="company-logo logo-blue">
@@ -49,7 +58,7 @@ const JobDetailsPage = () => {
 
             <div className="job-meta">
               <span>📍 {data.candidate_required_location}</span>
-              <span>💼 {data.job_type}</span>
+              <span>💼 {getJobType(data.job_type)}</span>
               <span>🗂️ {data.category}</span>
               <span>💰 {data.salary}</span>
             </div>
