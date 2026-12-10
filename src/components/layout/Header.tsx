@@ -30,7 +30,13 @@ const Header = () => {
             fill="none"
             aria-hidden="true"
           >
-            <circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="2.5" />
+            <circle
+              cx="16"
+              cy="16"
+              r="13"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            />
             <ellipse
               cx="16"
               cy="16"
@@ -72,6 +78,13 @@ const Header = () => {
               className={({ isActive }) => (isActive ? "active" : "")}
             >
               Jobs
+            </NavLink>
+            <NavLink
+              to="/profile"
+              onClick={closeMenu}
+              className={({ isActive }) => (isActive ? "active" : "")}
+            >
+              Profile
             </NavLink>
           </nav>
 

@@ -7,6 +7,8 @@ import Jobs from "../features/jobs/pages/Jobs";
 import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 import PublicRoute from "../features/auth/components/PublicRoute";
 import JobDetailsPage from "../features/jobs/pages/JobDetailsPage";
+import ProfilePage from "../features/profile/pages/ProfilePage";
+import EditProfilePage from "../features/profile/pages/EditProfilePage";
 
 export const router = createBrowserRouter(
   [
@@ -44,7 +46,11 @@ export const router = createBrowserRouter(
           children: [
             {
               path: "profile",
-              element: <>profile page</>,
+              element: <ProfilePage />,
+            },
+            {
+              path: "profile/edit",
+              element: <EditProfilePage />,
             },
           ],
         },

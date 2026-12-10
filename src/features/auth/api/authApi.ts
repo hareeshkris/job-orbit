@@ -12,6 +12,7 @@ type SignInTypes = {
 };
 
 export const signUp = async ({ name, email, password }: SignUpTypes) => {
+  console.log("Signup email:", JSON.stringify(email));
   const { data, error } = await supabase.auth.signUp({
     email,
     password,

@@ -296,5 +296,44 @@
     .job-header-info h1 {
       font-size: 20px;
     }
+
+    .job-header-info {
+      flex: 1 1 100%;
+      order: 1;
+    }
+
+    .job-header-info .company-name {
+      margin-bottom: 10px;
+    }
+
+    .job-header-card .company-logo {
+      width: 52px;
+      height: 52px;
+      font-size: 22px;
+    }
+
+    .apply-btn.full-width {
+      margin-top: 14px;
+    }
+
+    .job-section {
+      padding: 18px;
+
+      h2 {
+        font-size: 16px;
+      }
+    }
+
+    .sidebar-card {
+      padding: 18px;
+    }
+
+    .job-details-content {
+      gap: 16px;
+    }
+
+    .job-meta {
+      gap: 10px 14px;
+    }
   }
 }

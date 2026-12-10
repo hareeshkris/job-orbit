@@ -1,0 +1,47 @@
+.profile-not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: #f8fafc;
+  color: #172033;
+
+  .profile-not-found-art {
+    width: min(320px, 80vw);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0 0 24px;
+    max-width: 420px;
+    color: #7b8495;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .complete-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #4f46e5;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.15s;
+
+    &:hover {
+      background: #4338ca;
+    }
+  }
+}
