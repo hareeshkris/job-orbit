@@ -1,11 +1,23 @@
 import { useNavigate } from "react-router-dom";
+import { Heart } from "lucide-react";
 import type { Job } from "../../../types/job.types";
+import { useAuthStore } from "../../auth/store/authStore";
+import { useSaveJob } from "../../saved-jobs/hooks/useSaveJob";
+import { useSavedJobs } from "../../saved-jobs/hooks/useSavedJobs";
+import { useUnsaveJob } from "../../saved-jobs/hooks/useUnsaveJob";
 
 type JobCardProps = {
   job: Job;
 };
 
 const JobCard = ({ job }: JobCardProps) => {
+  const userId = useAuthStore((state) => state.user?.id);
+  const { mutate: saveJob, isPending: isSaving } = useSaveJob(userId ?? "");
+  const { mutate: unsaveJob, isPending: isUnsaving } = useUnsaveJob(
+    userId ?? "",
+  );
+  const { data: savedJobIds } = useSavedJobs(userId ?? "");
+
   const navigate = useNavigate();
   const companyLogo = (company: string) => {
     return company.charAt(0).toUpperCase();
@@ -34,6 +46,17 @@ const JobCard = ({ job }: JobCardProps) => {
         return "--";
     }
   };
+  const isSaved = savedJobIds?.includes(job.id);
+  const handleSaveJob = (jobId: number) => {
+    if (!userId) {
+      return;
+    }
+    if (isSaved) {
+      unsaveJob(jobId);
+    } else {
+      saveJob(jobId);
+    }
+  };
 
   return (
     <div onClick={() => navigate(`/jobs/${job.id}`)} className="job-card">
@@ -51,9 +74,22 @@ const JobCard = ({ job }: JobCardProps) => {
       </div>
 
       <div className="job-action">
-        <button className="save-btn">♡</button>
+        {userId && (
+          <>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleSaveJob(job.id);
+            }}
+            disabled={isSaving || isUnsaving}
+            className="save-btn"
+          >
+            <Heart size={18} fill={isSaved ? "currentColor" : "none"} />
+          </button>
         <span className="apply-btn">Apply Now</span>
         <span>{publicationDate(job.publication_date)} days ago</span>
+          </>
+        )}
       </div>
     </div>
   );

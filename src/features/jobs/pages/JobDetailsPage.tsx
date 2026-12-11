@@ -3,9 +3,20 @@ import "./JobDetailsPage.scss";
 import { useJobDetails } from "../../../hooks/useJobDetails";
 import FullPageLoader from "../../../components/common/FullPageLoader";
 import JobsListEmpty from "../components/JobsListEmpty";
+import { Heart } from "lucide-react";
+import { useAuthStore } from "../../auth/store/authStore";
+import { useSaveJob } from "../../saved-jobs/hooks/useSaveJob";
+import { useUnsaveJob } from "../../saved-jobs/hooks/useUnsaveJob";
+import { useSavedJobs } from "../../saved-jobs/hooks/useSavedJobs";
 
 const JobDetailsPage = () => {
   const { jobId } = useParams();
+  const userId = useAuthStore((state) => state.user?.id);
+  const { mutate: saveJob, isPending: isSaving } = useSaveJob(userId ?? "");
+  const { mutate: unsaveJob, isPending: isUnsaving } = useUnsaveJob(
+    userId ?? "",
+  );
+  const { data: savedJobIds } = useSavedJobs(userId ?? "");
 
   const { data, error, isLoading } = useJobDetails(jobId);
   if (isLoading) {
@@ -20,14 +31,14 @@ const JobDetailsPage = () => {
   if (!data) {
     return <JobsListEmpty />;
   }
-  const formatDistanceToNow = (date:string)=>{
-     const publishedDate = new Date(date);
-     const currentDate = new Date();
-     const difference = currentDate.getTime() - publishedDate.getTime();
-     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const formatDistanceToNow = (date: string) => {
+    const publishedDate = new Date(date);
+    const currentDate = new Date();
+    const difference = currentDate.getTime() - publishedDate.getTime();
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
 
-     return days;
-  }
+    return days;
+  };
   const getJobType = (jobType: string) => {
     switch (jobType) {
       case "full_time":
@@ -42,7 +53,17 @@ const JobDetailsPage = () => {
         return "--";
     }
   };
-
+  const isSaved = savedJobIds?.includes(data.id);
+  const handleSaveJob = (jobId: number) => {
+    if (!userId) {
+      return;
+    }
+    if (isSaved) {
+      unsaveJob(jobId);
+    } else {
+      saveJob(jobId);
+    }
+  };
   return (
     <div className="job-details-page">
       <div className="job-details-container">
@@ -65,7 +86,20 @@ const JobDetailsPage = () => {
           </div>
 
           <div className="job-header-action">
-            <button className="save-btn">♡</button>
+            {userId && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSaveJob(data.id);
+                }}
+                disabled={isSaving || isUnsaving}
+                className="save-btn"
+              >
+                <Heart size={18} fill={isSaved ? "currentColor" : "none"} />
+              </button>
+            )}
+            {userId &&
+            
             <a
               href={data.url}
               target="_blank"
@@ -74,6 +108,7 @@ const JobDetailsPage = () => {
             >
               Apply Now
             </a>
+            }
             <span className="posted-date">
               {formatDistanceToNow(data.publication_date)} days ago
             </span>
@@ -140,6 +175,8 @@ const JobDetailsPage = () => {
                   </span>
                 </li>
               </ul>
+              {userId &&
+              
               <a
                 href={data.url}
                 target="_blank"
@@ -148,6 +185,7 @@ const JobDetailsPage = () => {
               >
                 Apply Now
               </a>
+              }
             </div>
           </aside>
         </div>

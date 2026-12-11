@@ -20,9 +20,7 @@ const Home = () => {
             <Link className="btn-hero primary" to="/jobs">
               Browse Jobs
             </Link>
-            <a className="btn-hero ghost" href="#">
-              Post a Job
-            </a>
+           
           </div>
           <div className="hero-stats">
             <div>

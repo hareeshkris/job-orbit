@@ -9,6 +9,7 @@ import PublicRoute from "../features/auth/components/PublicRoute";
 import JobDetailsPage from "../features/jobs/pages/JobDetailsPage";
 import ProfilePage from "../features/profile/pages/ProfilePage";
 import EditProfilePage from "../features/profile/pages/EditProfilePage";
+import SavedJobs from "../features/saved-jobs/pages/SavedJobs";
 
 export const router = createBrowserRouter(
   [
@@ -51,6 +52,10 @@ export const router = createBrowserRouter(
             {
               path: "profile/edit",
               element: <EditProfilePage />,
+            },
+            {
+              path: "saved-jobs",
+              element: <SavedJobs />,
             },
           ],
         },

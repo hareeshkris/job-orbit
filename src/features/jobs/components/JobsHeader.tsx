@@ -6,7 +6,6 @@ const JobsHeader = () => {
         <p>Discover jobs that match your skills and career goals.</p>
       </div>
 
-      <button className="post-job-btn">+ Post a Job</button>
     </div>
   );
 };
