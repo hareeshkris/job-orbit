@@ -5,6 +5,7 @@ Job Orbit is a job portal web application built with React, TypeScript, and Vite
 ## Table of Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
@@ -18,6 +19,26 @@ Job Orbit is a job portal web application built with React, TypeScript, and Vite
 - **Saved Jobs:** A personalized list of saved jobs, synced with the user's account.
 - **Application Tracking:** Job applications with status tracking: Applied, Interview, Selected, Rejected, and Withdrawn.
 - **Profile Management:** Candidate profile editing, with form validation using React Hook Form and Zod.
+
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Jobs Listing
+![Jobs Listing](screenshots/jobs.png)
+
+### Job Details
+![Job Details](screenshots/job-details.png)
+
+### Saved Jobs
+![Saved Jobs](screenshots/saved-jobs.png)
+
+### Applications
+![Applications](screenshots/applications.png)
+
+### Profile
+![Profile](screenshots/profile.png)
 
 ## Tech Stack
 
@@ -41,6 +62,13 @@ Job Orbit is a job portal web application built with React, TypeScript, and Vite
 
 ```text
 job-orbit/
+├── screenshots/              # Application screenshots
+│   ├── home.png
+│   ├── jobs.png
+│   ├── job-details.png
+│   ├── saved-jobs.png
+│   ├── applications.png
+│   └── profile.png
 ├── src/
 │   ├── app/                  # Application setup (router, providers)
 │   ├── components/           # Shared components
