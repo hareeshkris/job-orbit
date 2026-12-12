@@ -1,75 +1,122 @@
-# React + TypeScript + Vite
+# Job Orbit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Job Orbit is a job portal web application built with React, TypeScript, and Vite. It enables job seekers to discover remote opportunities, save listings, manage their profiles, and track applications. Supabase provides authentication and database services, while TanStack React Query handles data fetching and caching.
 
-Currently, two official plugins are available:
+## Table of Contents
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Available Scripts](#available-scripts)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Home Page:** A landing page that introduces the platform and guides users to job opportunities.
+- **Authentication:** Sign-up, sign-in, and session management with Supabase Auth, with authentication state managed in Zustand.
+- **Job Search:** Browsing and searching of job listings, with dedicated loading, empty, and error states.
+- **Saved Jobs:** A personalized list of saved jobs, synced with the user's account.
+- **Application Tracking:** Job applications with status tracking: Applied, Interview, Selected, Rejected, and Withdrawn.
+- **Profile Management:** Candidate profile editing, with form validation using React Hook Form and Zod.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Category           | Technology                               |
+| ------------------ | ---------------------------------------- |
+| Framework          | React 19, TypeScript                     |
+| Build Tool         | Vite                                     |
+| Routing            | React Router DOM                         |
+| State Management   | Zustand                                  |
+| Server State       | TanStack React Query                     |
+| Backend / Database | Supabase (Auth, PostgreSQL)              |
+| Forms              | React Hook Form, Zod, @hookform/resolvers |
+| Charts             | Recharts                                 |
+| Styling            | SCSS, CSS                                |
+| Icons              | Lucide React                             |
+| HTTP Client        | Axios                                    |
+| Linting            | ESLint, typescript-eslint, React Hooks and React Refresh plugins |
+| Deployment         | GitHub Pages (gh-pages)                  |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Structure
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+job-orbit/
+├── src/
+│   ├── app/                  # Application setup (router, providers)
+│   ├── components/           # Shared components
+│   ├── features/             # Feature-based modules
+│   │   ├── applications/     # Job applications
+│   │   ├── auth/             # Authentication
+│   │   ├── home/             # Home page
+│   │   ├── jobs/             # Job listings and details
+│   │   ├── profile/          # Candidate profile
+│   │   └── saved-jobs/       # Saved jobs
+│   ├── hooks/                # Shared hooks (e.g. useJobs)
+│   ├── lib/                  # Library integrations (e.g. Supabase client)
+│   ├── schemas/              # Zod validation schemas
+│   ├── services/             # API service layer
+│   ├── store/                # Global stores
+│   ├── styles/               # Global styles
+│   ├── types/                # Shared TypeScript types
+│   ├── App.tsx               # Root component
+│   └── main.tsx              # Entry point
+├── package.json
+├── vite.config.ts
+└── tsconfig*.json
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Feature modules follow a consistent structure:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `api/` for API calls
+- `components/` for UI elements
+- `hooks/` for reusable data and mutation logic
+- `pages/` for route-level components
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Some features also include `store/`, `schemas/`, or `providers/` directories where required.
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js (a version supported by your installed Vite release)
+- npm
+- A Supabase project for authentication and database services
+
+### 1. Clone and Install
+
+```bash
+git clone git@github.com:hareeshkris/job-orbit.git
+cd job-orbit
+npm install
 ```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root and add your Supabase project credentials:
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+These values are available in your Supabase project's API settings.
+
+> **Security note:** Do not commit the `.env` file, and never expose service-role keys in frontend code.
+
+### 3. Start the Development Server
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`.
+
+## Available Scripts
+
+| Command           | Description                                       |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | Start the development server                      |
+| `npm run lint`    | Run ESLint                                        |
+| `npm run build`   | Type-check (`tsc -b`) and build for production    |
+| `npm run preview` | Preview the production build locally              |
+| `npm run deploy`  | Build and deploy to GitHub Pages                  |

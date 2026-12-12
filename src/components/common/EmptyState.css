@@ -1,0 +1,36 @@
+.empty-state {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 24px;
+  color: #4f46e5;
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+}
+
+.empty-state-title {
+  margin: 0;
+  color: #334155;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.empty-state-message {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.empty-state-action {
+  margin-top: 12px;
+}

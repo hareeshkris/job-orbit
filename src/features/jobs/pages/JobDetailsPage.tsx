@@ -1,4 +1,5 @@
 import { useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import "./JobDetailsPage.scss";
 import { useJobDetails } from "../../../hooks/useJobDetails";
 import FullPageLoader from "../../../components/common/FullPageLoader";
@@ -8,29 +9,29 @@ import { useAuthStore } from "../../auth/store/authStore";
 import { useSaveJob } from "../../saved-jobs/hooks/useSaveJob";
 import { useUnsaveJob } from "../../saved-jobs/hooks/useUnsaveJob";
 import { useSavedJobs } from "../../saved-jobs/hooks/useSavedJobs";
+import type { PendingJobType } from "../../applications/types/applications.types";
+import type { Job } from "../../../types/job.types";
+import { useCreateApplication } from "../../applications/hooks/useCreateApplication";
+import { useApplications } from "../../applications/hooks/useApplications";
 
 const JobDetailsPage = () => {
   const { jobId } = useParams();
   const userId = useAuthStore((state) => state.user?.id);
+  const ref = useRef<boolean>(false);
+  const { mutateAsync: createApplication, isPending } = useCreateApplication(
+    userId ?? "",
+  );
   const { mutate: saveJob, isPending: isSaving } = useSaveJob(userId ?? "");
   const { mutate: unsaveJob, isPending: isUnsaving } = useUnsaveJob(
     userId ?? "",
   );
+  const { data: applications, isLoading: isApplicationsLoading } =
+    useApplications(userId ?? "");
   const { data: savedJobIds } = useSavedJobs(userId ?? "");
-
+  const [pendingJob, setPendingJob] = useState<PendingJobType | null>(null);
   const { data, error, isLoading } = useJobDetails(jobId);
-  if (isLoading) {
-    return <FullPageLoader />;
-  }
+  const [showConfirmation, setShowConfirmation] = useState(false);
 
-  if (error) {
-    console.error("Job Details Error:", error);
-    return <div>{error.message}</div>;
-  }
-
-  if (!data) {
-    return <JobsListEmpty />;
-  }
   const formatDistanceToNow = (date: string) => {
     const publishedDate = new Date(date);
     const currentDate = new Date();
@@ -53,7 +54,7 @@ const JobDetailsPage = () => {
         return "--";
     }
   };
-  const isSaved = savedJobIds?.includes(data.id);
+  const isSaved = data ? savedJobIds?.includes(data.id) : false;
   const handleSaveJob = (jobId: number) => {
     if (!userId) {
       return;
@@ -64,6 +65,77 @@ const JobDetailsPage = () => {
       saveJob(jobId);
     }
   };
+
+  const isAlreadyApplied =
+    applications?.some((application) => application.job_id === data?.id) ??
+    false;
+  const handleApply = async (data: Job) => {
+    if (isAlreadyApplied || isApplicationsLoading) return;
+
+    const newTab = window.open("about:blank", "_blank");
+    if (!newTab) return;
+
+    newTab.opener = null;
+    newTab.location.href = data.url;
+
+    const updates: PendingJobType = {
+      job_id: data.id,
+      job_title: data.title,
+      company_name: data.company_name,
+      job_url: data.url,
+      status: "applied",
+    };
+
+    setPendingJob(updates);
+  };
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden" && pendingJob) {
+        ref.current = true;
+      }
+
+      if (document.visibilityState === "visible" && ref.current && pendingJob) {
+        ref.current = false;
+        setShowConfirmation(true);
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [pendingJob]);
+
+  const handleConfirmApplication = async () => {
+    if (!pendingJob) return;
+    try {
+      await createApplication(pendingJob);
+      setShowConfirmation(false);
+      setPendingJob(null);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleNotYet = () => {
+    setShowConfirmation(false);
+    setPendingJob(null);
+  };
+
+  if (isLoading) {
+    return <FullPageLoader />;
+  }
+
+  if (error) {
+    console.error("Job Details Error:", error);
+    return <div>{error.message}</div>;
+  }
+
+  if (!data) {
+    return <JobsListEmpty />;
+  }
   return (
     <div className="job-details-page">
       <div className="job-details-container">
@@ -98,17 +170,17 @@ const JobDetailsPage = () => {
                 <Heart size={18} fill={isSaved ? "currentColor" : "none"} />
               </button>
             )}
-            {userId &&
-            
-            <a
-              href={data.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="apply-btn"
-            >
-              Apply Now
-            </a>
-            }
+            {userId && (
+              <button
+                className="apply-btn"
+                onClick={() => handleApply(data)}
+                disabled={
+                  isPending || isApplicationsLoading || isAlreadyApplied
+                }
+              >
+                {isAlreadyApplied ? "Already Applied" : "Apply Now"}
+              </button>
+            )}
             <span className="posted-date">
               {formatDistanceToNow(data.publication_date)} days ago
             </span>
@@ -175,21 +247,54 @@ const JobDetailsPage = () => {
                   </span>
                 </li>
               </ul>
-              {userId &&
-              
-              <a
-                href={data.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apply-btn full-width"
-              >
-                Apply Now
-              </a>
-              }
+              {userId && (
+                <button
+                  onClick={() => handleApply(data)}
+                  className="apply-btn full-width"
+                  disabled={
+                    isPending || isApplicationsLoading || isAlreadyApplied
+                  }
+                >
+                  {isAlreadyApplied ? "Already Applied" : "Apply Now"}
+                </button>
+              )}
             </div>
           </aside>
         </div>
       </div>
+
+      {showConfirmation && pendingJob && (
+        <div className="confirmation-overlay">
+          <div className="confirmation-modal">
+            <div className="confirmation-icon">
+              <span>❓</span>
+            </div>
+            <h2 className="confirmation-title">Did you apply for this job?</h2>
+            <p className="confirmation-subtitle">
+              Have you successfully submitted your application for this
+              position?
+            </p>
+
+            <div className="confirmation-job">
+              <span className="job-title">{pendingJob.job_title}</span>
+              <span className="company-name">{pendingJob.company_name}</span>
+            </div>
+
+            <div className="confirmation-actions">
+              <button onClick={handleNotYet} className="btn-not-yet">
+                Not Yet
+              </button>
+              <button
+                onClick={handleConfirmApplication}
+                className="btn-applied"
+                disabled={isPending || isApplicationsLoading}
+              >
+                Yes I applied
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

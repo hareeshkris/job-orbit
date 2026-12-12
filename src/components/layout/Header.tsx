@@ -93,6 +93,13 @@ const Header = () => {
                 >
                   Saved Jobs
                 </NavLink>
+                <NavLink
+                  to="/applications"
+                  onClick={closeMenu}
+                  className={({ isActive }) => (isActive ? "active" : "")}
+                >
+                  Applications
+                </NavLink>
 
               </>
             )}

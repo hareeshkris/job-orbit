@@ -10,6 +10,7 @@ import JobDetailsPage from "../features/jobs/pages/JobDetailsPage";
 import ProfilePage from "../features/profile/pages/ProfilePage";
 import EditProfilePage from "../features/profile/pages/EditProfilePage";
 import SavedJobs from "../features/saved-jobs/pages/SavedJobs";
+import ApplicationsPage from "../features/applications/pages/ApplicationsPage";
 
 export const router = createBrowserRouter(
   [
@@ -56,6 +57,10 @@ export const router = createBrowserRouter(
             {
               path: "saved-jobs",
               element: <SavedJobs />,
+            },
+            {
+              path: "applications",
+              element: <ApplicationsPage />,
             },
           ],
         },
